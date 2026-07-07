@@ -52,8 +52,9 @@ import Base from "../layouts/Base.astro";
     <p class="mb-6">
       The rest of this essay is the reasoning behind GrantKit: what
       changes if a proposal is a set of files; why the filesystem is a
-      better substrate than a web UI for this kind of writing; and what
-      the cloud is still good for when files win.
+      better substrate than a web UI for this kind of writing; and why
+      checking and building belong in that same filesystem, not in a
+      separate app.
     </p>
   </article>
 
@@ -109,32 +110,40 @@ import Base from "../layouts/Base.astro";
 
   <div class="container-page"><hr class="rule" /></div>
 
-  <!-- III. What the cloud is for -->
+  <!-- III. What a linter is for -->
   <article class="container-reading py-16 md:py-20 leading-[1.75]">
-    <div class="chapter-label mb-6"><span class="chapter-num">III.</span><span>What the cloud is for</span></div>
+    <div class="chapter-label mb-6"><span class="chapter-num">III.</span><span>What a linter is for</span></div>
     <h2 class="mb-8 text-[2rem] md:text-[2.5rem] leading-[1.05]">
-      Files for writing, cloud for sharing.
+      Files you can check, not just edit.
     </h2>
     <p class="mb-6">
-      "Everything in files" sounds austere. It is not. A grant in flight
-      is rarely a solo document. Advisors read drafts, collaborators write
-      sections, program officers want a shareable link. None of this is
-      served well by passing a zipfile over email.
+      Being a file unlocks more than an agent's attention. It unlocks
+      every tool built to operate on files: a linter, a compiler, a CI
+      runner, a diff viewer. A proposal locked in a database can only be
+      checked by whatever bespoke validator a platform's engineers had
+      time to build into their UI. A proposal stored as markdown can be
+      checked by anything — the CLI on your laptop, an MCP server your
+      agent calls mid-draft, a GitHub Action that runs on every commit.
+      Same rule pack, same result, wherever the check happens.
     </p>
     <p class="mb-6">
-      So GrantKit treats the cloud the way you treat GitHub: the files
-      are the source of truth on your machine; the cloud is the canonical
-      place where teammates see them, where a program officer clicks a
-      link, where permissions live. A push reconciles. A pull reconciles
-      back. The same mental model you already have for code.
+      So GrantKit ships the rules as data, not as logic buried in a web
+      app. Each funder — NSF, Nuffield, PBIF — gets a versioned YAML rule
+      pack: page and word limits, required sections, placeholder
+      detection, budget bounds checked against BLS wage data and GSA
+      per-diem tables. Every failure names the rule that caught it. When
+      a funder changes a threshold, the fix is a pull request to a YAML
+      file, not a deploy.
     </p>
     <p class="mb-6">
-      The risk with any such system is silent data loss: you push a stale
-      version and overwrite a teammate's work without knowing. We built
-      conflict detection into the sync from day one. Every push checks
-      whether the cloud has moved since you last pulled; if it has, the
-      push stops and prints a plan. You choose what to do. Nothing is
-      overwritten without your say-so.
+      That is the linter half of the thesis. The other half is the
+      compiler: once a draft passes, something still has to become the
+      review page a colleague reads, the copy-paste blocks a portal
+      wants, and the PDF a program officer opens.
+      <code class="font-mono">grantkit build</code> does that from the
+      same files <code class="font-mono">grantkit check</code> just
+      cleared. Two commands, one source of truth, no separate export
+      step to keep in sync by hand.
     </p>
   </article>
 
@@ -144,22 +153,26 @@ import Base from "../layouts/Base.astro";
   <article class="container-reading py-16 md:py-20 leading-[1.75]">
     <div class="chapter-label mb-6"><span class="chapter-num">IV.</span><span>The writing loop</span></div>
     <h2 class="mb-8 text-[2rem] md:text-[2.5rem] leading-[1.05]">
-      Pull. Edit with your agent. Push.
+      Edit. Check. Build.
     </h2>
     <p class="mb-6">
       The loop is the point. A grant is a long document written in small
       motions: tighten the abstract by forty words, add a concrete metric
-      to broader impacts, reconcile the budget with the narrative, check
-      the citations. Each motion benefits from an agent that has the
-      whole corpus at its disposal. Each motion wants a diff, not a Save
-      button.
+      to broader impacts, reconcile the budget with the narrative, run
+      <code class="font-mono">grantkit check</code>, fix what it flags.
+      Each motion benefits from an agent that has the whole corpus at its
+      disposal. Each motion wants a diff, not a Save button — and a check
+      it can run before anyone else sees the draft.
     </p>
     <p class="mb-6">
       When the loop is fast, a proposal stops being a dread-object you
       open twice a week and becomes something you edit the way you edit
       code — incrementally, with confidence, with history. Deadlines
       become less frightening because the last seventy-two hours are no
-      longer where the work compresses.
+      longer where the work compresses; <code class="font-mono">grantkit build</code>
+      can compile a submission-ready draft the moment
+      <code class="font-mono">grantkit check</code> goes clean, any night
+      you want to see where you stand.
     </p>
   </article>
 
@@ -168,11 +181,11 @@ import Base from "../layouts/Base.astro";
     <div class="container-page py-20 md:py-24 text-center">
       <hr class="rule-double mb-16" />
       <h2 class="mb-6">
-        Write the next grant the
-        <span class="display-italic text-accent">way you write code</span>.
+        Ship the next grant the
+        <span class="display-italic text-accent">way you ship code</span>.
       </h2>
       <div class="flex flex-wrap items-center justify-center gap-5">
-        <a href="https://app.grantkit.io" class="btn btn-primary">Open the app</a>
+        <a href="https://github.com/GrantKit/grantkit" class="btn btn-primary">View on GitHub →</a>
         <a href="https://docs.grantkit.io" class="btn-ghost link">Read the docs</a>
       </div>
       <p class="mt-10 marginnote">
