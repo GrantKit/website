@@ -23,5 +23,5 @@ bun run build
 
 ## Related repos
 
-- [app](https://github.com/GrantKit/app) - Web application at app.grantkit.io
-- [grantkit](https://github.com/GrantKit/grantkit) - Python CLI for local sync
+- [grantkit](https://github.com/GrantKit/grantkit) - Python CLI, MCP server, and GitHub Action
+- [claude-code-plugin](https://github.com/GrantKit/claude-code-plugin) - Claude Code plugin

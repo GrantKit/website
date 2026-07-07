@@ -3,7 +3,7 @@ import "../styles/global.css";
 
 const {
   title = "GrantKit",
-  description = "Grant writing for the AI agent era.",
+  description = "The linter and compiler for grant proposals.",
   eyebrow,
 } = Astro.props;
 ---
@@ -34,7 +34,7 @@ const {
             <a href="/plugin" class="link hidden sm:inline">Plugin</a>
             <a href="https://docs.grantkit.io" class="link hidden sm:inline">Docs</a>
             <a href="https://github.com/GrantKit/grantkit" class="link hidden sm:inline">Source</a>
-            <a href="https://app.grantkit.io" class="btn btn-primary">Sign in</a>
+            <a href="https://docs.grantkit.io" class="btn btn-primary">Get started →</a>
           </nav>
         </div>
       </div>
@@ -50,17 +50,16 @@ const {
         <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div class="md:col-span-2">
             <p class="display text-2xl">GrantKit</p>
-            <p class="marginnote mt-2">Grant writing for the AI agent era.</p>
+            <p class="marginnote mt-2">The linter and compiler for grant proposals.</p>
             <p class="mt-6 footnote max-w-[36ch]">
               Built by <a href="https://policyengine.org" class="link">PolicyEngine</a>.
-              MIT licensed. The CLI, the validators, the plugin, the web app —
-              all open source.
+              MIT licensed. The CLI, the rule packs, the plugin, the MCP
+              server — all open source.
             </p>
           </div>
           <div>
             <p class="eyebrow mb-3">Product</p>
             <ul class="space-y-2 text-sm">
-              <li><a class="link" href="https://app.grantkit.io">Web app</a></li>
               <li><a class="link" href="https://docs.grantkit.io">Documentation</a></li>
               <li><a class="link" href="/plugin">Claude Code plugin</a></li>
               <li><a class="link" href="/thesis">Thesis</a></li>
@@ -70,7 +69,6 @@ const {
             <p class="eyebrow mb-3">Source</p>
             <ul class="space-y-2 text-sm">
               <li><a class="link" href="https://github.com/GrantKit/grantkit">CLI</a></li>
-              <li><a class="link" href="https://github.com/GrantKit/app">Web app</a></li>
               <li>
                 <a class="link" href="https://github.com/GrantKit/claude-code-plugin"
                   >Plugin</a

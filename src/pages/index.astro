@@ -3,9 +3,9 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base
-  title="GrantKit — grants as files for AI agents"
-  description="GrantKit syncs your proposals between Supabase and local markdown so Claude Code, Cursor, and other AI agents can edit them like source code. Files are the medium. The cloud is for sharing."
-  eyebrow="a tool for writing grants as files"
+  title="GrantKit — the linter and compiler for grant proposals"
+  description="GrantKit checks grant proposals against versioned funder rule packs — NSF PAPPG, Nuffield, PBIF — and compiles them into a submission-ready package. A stateless, open source CLI, MCP server, and GitHub Action. No cloud account required."
+  eyebrow="the linter and compiler for grants"
 >
 
     <!-- ================================================================
@@ -23,22 +23,22 @@ import Base from "../layouts/Base.astro";
 
             <h1 class="display reveal reveal-delay-1 text-[clamp(2.75rem,6.5vw,5.5rem)] leading-[0.94] tracking-[-0.02em]">
               Your grants,
-              <span class="block">set like</span>
-              <span class="display-italic text-accent">a manuscript</span>
+              <span class="block">checked, then built,</span>
+              <span class="block">like <span class="display-italic text-accent">a manuscript</span></span>
               <span class="block">read by <span class="display-italic">your&nbsp;agents</span>.</span>
             </h1>
 
             <p
               class="mt-8 md:mt-10 text-lead md:text-[1.25rem] max-w-[52ch] text-muted leading-[1.55] reveal reveal-delay-2"
             >
-              GrantKit keeps your proposals in Supabase for team access and
-              sharing, and on disk as plain markdown so Claude Code, Cursor,
-              and any other agent can read, edit, and validate them the way
-              they already edit code.
+              GrantKit is the linter and compiler for grant proposals. It
+              checks your markdown against versioned funder rule packs, then
+              builds the submission — while Claude Code, Cursor, and any
+              other agent do the writing.
             </p>
 
             <div class="mt-10 flex flex-wrap items-center gap-6 reveal reveal-delay-3">
-              <a href="https://app.grantkit.io" class="btn btn-primary">Open the app →</a>
+              <a href="https://docs.grantkit.io" class="btn btn-primary">Read the docs →</a>
               <a href="#how" class="btn-ghost link">How it works</a>
             </div>
 
@@ -63,13 +63,13 @@ import Base from "../layouts/Base.astro";
                 ><span class="text-accent">broader_impacts.md</span><br />
                 <span class="text-muted">│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── </span>technical_approach.md<br />
                 <span class="text-muted">│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; └── </span>project_summary.md<br />
-                <span class="text-muted">└── </span>.grantkit/state.json <span class="marginnote">← baseline</span>
+                <span class="text-muted">└── </span>.grantkit/rules.lock <span class="marginnote">← pinned pack</span>
               </div>
               <hr class="my-6 border-rule" />
               <p class="footnote">
-                A grant is a set of markdown files, a budget, a bib file, and a
-                baseline that knows what the cloud looked like at your last
-                sync.
+                A grant is a set of markdown files, a budget, a bib file, and
+                a lockfile pinning the funder rule pack version that checked
+                it last.
               </p>
             </div>
           </div>
@@ -180,17 +180,16 @@ import Base from "../layouts/Base.astro";
               <span class="chapter-num">IV.</span>
               <span>How it works</span>
             </div>
-            <h2 class="mb-6">Pull. Edit with your agent. Push — with confidence.</h2>
+            <h2 class="mb-6">Edit with your agent. Check like CI. Build with confidence.</h2>
             <p class="text-muted leading-[1.65] max-w-[38ch]">
-              GrantKit's CLI tracks a per-machine baseline of the cloud.
-              Pushes detect when a teammate moved on since your last pull and
-              refuse to overwrite their work. Pulls never clobber local
-              edits. The same motions you use for code, for writing.
+              GrantKit runs entirely on your machine, against the same rules
+              a reviewer would apply. No account, no server round trip, no
+              state to reconcile. Fail a check, fix the file, run it again.
             </p>
             <div class="mt-10 space-y-5 text-sm">
               <div class="flex items-baseline gap-4">
                 <span class="font-mono text-muted w-6">I.</span>
-                <span><strong class="text-ink">Pull.</strong> Grants land in <code class="font-mono">~/grants/</code> as markdown.</span>
+                <span><strong class="text-ink">Init.</strong> <code class="font-mono">grantkit init</code> scaffolds <code class="font-mono">~/grants/</code> as markdown.</span>
               </div>
               <div class="flex items-baseline gap-4">
                 <span class="font-mono text-muted w-6">II.</span>
@@ -198,11 +197,11 @@ import Base from "../layouts/Base.astro";
               </div>
               <div class="flex items-baseline gap-4">
                 <span class="font-mono text-muted w-6">III.</span>
-                <span><strong class="text-ink">Validate.</strong> NSF PAPPG checks run locally, offline.</span>
+                <span><strong class="text-ink">Check.</strong> The funder's rule pack runs locally, offline, with citations.</span>
               </div>
               <div class="flex items-baseline gap-4">
                 <span class="font-mono text-muted w-6">IV.</span>
-                <span><strong class="text-ink">Push.</strong> Conflicts block; your teammates keep their work.</span>
+                <span><strong class="text-ink">Build.</strong> One command compiles the review page, portal copy, and PDF.</span>
               </div>
             </div>
           </div>
@@ -210,29 +209,31 @@ import Base from "../layouts/Base.astro";
           <div class="lg:col-span-8">
             <div class="terminal">
               <div class="terminal-chrome">
-                <span class="tok-dim">~/grants — grantkit sync</span>
+                <span class="tok-dim">~/grants — grantkit check</span>
               </div>
-              <pre class="terminal-body"><span class="tok-prompt">$</span> <span class="tok-cmd">grantkit sync status</span>
+              <pre class="terminal-body"><span class="tok-prompt">$</span> <span class="tok-cmd">grantkit status</span>
 
-<span class="tok-dim">                 Sync plan                 </span>
+<span class="tok-dim">                 nsf-cssi · arnold-labor    </span>
 <span class="tok-dim">──────────────────────────────────────────</span>
- local      modified locally   nsf-cssi/responses/broader_impacts.md
- local      modified locally   nsf-cssi/responses/project_summary.md
- cloud      modified on cloud  arnold-labor/responses/team.md
+ check      1 error, 3 warnings   nsf-cssi
+ check      clean                 arnold-labor
+ build      stale                 nsf-cssi/build/review.pdf
 <span class="tok-dim">──────────────────────────────────────────</span>
-modified locally: 2, modified on cloud: 1
-
-<span class="tok-prompt">$</span> <span class="tok-cmd">grantkit sync pull</span>
-<span class="tok-ok">✓</span> Kept <span class="tok-flag">nsf-cssi/responses/broader_impacts.md</span> <span class="tok-dim">(local changes)</span>
-<span class="tok-ok">✓</span> Kept <span class="tok-flag">nsf-cssi/responses/project_summary.md</span> <span class="tok-dim">(local changes)</span>
-<span class="tok-ok">✓</span> Pulled arnold-labor/responses/team.md
+1 error across 2 grants
 
 <span class="tok-prompt">$</span> <span class="tok-cmd">claude</span> <span class="tok-str">"Tighten the broader impacts section to 2500 words and add a specific undergraduate outreach plan."</span>
-<span class="tok-dim">...editing responses/broader_impacts.md...</span>
+<span class="tok-dim">...editing nsf-cssi/responses/broader_impacts.md...</span>
 <span class="tok-ok">✓</span> 2,498 words. Draft updated.
 
-<span class="tok-prompt">$</span> <span class="tok-cmd">grantkit sync push</span>
-<span class="tok-ok">✓</span> Push complete<span class="cursor"></span></pre>
+<span class="tok-prompt">$</span> <span class="tok-cmd">grantkit check</span> nsf-cssi
+<span class="tok-ok">✓</span> 84/84 nsf-pappg-2025 rules passed
+<span class="tok-err">✗</span> budget.yaml — postdoc salary $148,000 exceeds BLS OEWS 90th
+  percentile for this metro area
+1 error, 0 warnings
+
+<span class="tok-prompt">$</span> <span class="tok-cmd">grantkit build</span> nsf-cssi
+<span class="tok-ok">✓</span> review.pdf, portal/*.txt, review.html written
+Build complete<span class="cursor"></span></pre>
             </div>
             <p class="mt-4 footnote text-right">
               Not a screenshot. Run the commands yourself with
@@ -255,19 +256,21 @@ modified locally: 2, modified on cloud: 1
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-14 gap-y-12">
           <article>
-            <p class="eyebrow mb-2">Sync</p>
-            <h4 class="mb-3">Bidirectional with conflict detection.</h4>
+            <p class="eyebrow mb-2">Check</p>
+            <h4 class="mb-3">Eighty-plus NSF PAPPG rules, with citations.</h4>
             <p class="text-muted text-[0.95rem] leading-[1.65]">
-              Per-entity baselines via <code class="font-mono">.grantkit/state.json</code>. Push
-              blocks on cloud drift; <code class="font-mono">--force</code> when you mean it.
+              Word and page limits, font and margins, required sections,
+              placeholder text left behind by a draft. Every failure names
+              the rule it came from.
             </p>
           </article>
           <article>
-            <p class="eyebrow mb-2">NSF validation</p>
-            <h4 class="mb-3">Eighty-plus PAPPG checks, locally.</h4>
+            <p class="eyebrow mb-2">Build</p>
+            <h4 class="mb-3">One command compiles the submission.</h4>
             <p class="text-muted text-[0.95rem] leading-[1.65]">
-              Page limits, font, margins, URL restrictions, required sections,
-              citation completeness. Offline. Before submission, not after.
+              <code class="font-mono">grantkit build</code> assembles the review
+              page, the portal's copy-paste blocks, and a formatted PDF from
+              the same markdown you edited.
             </p>
           </article>
           <article>
@@ -275,7 +278,8 @@ modified locally: 2, modified on cloud: 1
             <h4 class="mb-3">BLS OEWS salary checks and GSA per-diem.</h4>
             <p class="text-muted text-[0.95rem] leading-[1.65]">
               Catch a $350k postdoc before a program officer does.
-              Automatic per-diem lookups by city and fiscal year.
+              Automatic per-diem lookups by city and fiscal year, both
+              inside <code class="font-mono">grantkit check</code>.
             </p>
           </article>
           <article>
@@ -287,18 +291,47 @@ modified locally: 2, modified on cloud: 1
             </p>
           </article>
           <article>
-            <p class="eyebrow mb-2">Collaboration</p>
-            <h4 class="mb-3">Share a grant by link or by role.</h4>
+            <p class="eyebrow mb-2">Rule packs</p>
+            <h4 class="mb-3">Versioned funder rules, not hardcoded guesses.</h4>
             <p class="text-muted text-[0.95rem] leading-[1.65]">
-              Public view links for program officers. Editor / viewer roles
-              for collaborators via Supabase row-level security.
+              NSF PAPPG, Nuffield, PBIF — each a pinned, open YAML pack.
+              Contribute a fix or add a funder; every check cites the rule
+              it enforced.
+            </p>
+          </article>
+          <article>
+            <p class="eyebrow mb-2">Review</p>
+            <h4 class="mb-3">A second pass, past the mechanical rules.</h4>
+            <p class="text-muted text-[0.95rem] leading-[1.65]">
+              <code class="font-mono">grantkit review</code> reads a full
+              proposal for argument, not just compliance — thin evidence, a
+              broader impacts section that reads as an afterthought.
+            </p>
+          </article>
+          <article>
+            <p class="eyebrow mb-2">MCP server</p>
+            <h4 class="mb-3">Your agent calls the validators mid-draft.</h4>
+            <p class="text-muted text-[0.95rem] leading-[1.65]">
+              Run <code class="font-mono">grantkit mcp</code> and any
+              MCP-aware agent can check a section, a budget line, or a
+              citation the moment it's written.
+            </p>
+          </article>
+          <article>
+            <p class="eyebrow mb-2">GitHub Action</p>
+            <h4 class="mb-3">CI for grants.</h4>
+            <p class="text-muted text-[0.95rem] leading-[1.65]">
+              Add the action and every commit runs <code class="font-mono">grantkit check</code>.
+              A failing rule blocks the merge the same way a failing test
+              does.
             </p>
           </article>
           <article>
             <p class="eyebrow mb-2">Open source</p>
             <h4 class="mb-3">MIT-licensed. Fork it, shape it to your lab.</h4>
             <p class="text-muted text-[0.95rem] leading-[1.65]">
-              The CLI, the validators, the plugin, the web app. Source at
+              The CLI, the rule packs, the plugin, the MCP server, the
+              GitHub Action. Source at
               <a class="link" href="https://github.com/GrantKit">github.com/GrantKit</a>.
             </p>
           </article>
@@ -315,18 +348,18 @@ modified locally: 2, modified on cloud: 1
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div class="lg:col-span-7 lg:col-start-3 text-center">
             <h2 class="mb-6">
-              Write the next grant the <span class="display-italic text-accent">way you write code</span>.
+              Ship the next grant the <span class="display-italic text-accent">way you ship code</span>.
             </h2>
             <p class="text-muted text-lead max-w-[44ch] mx-auto mb-10">
               Two commands and a coding agent. Nothing to migrate, no new
               editor to learn, no lock-in. Just files.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-6">
-              <a href="https://app.grantkit.io" class="btn btn-primary">Open the app</a>
+              <a href="https://github.com/GrantKit/grantkit" class="btn btn-primary">View on GitHub →</a>
               <a href="https://docs.grantkit.io" class="btn-ghost link">Read the docs</a>
             </div>
             <p class="mt-10 marginnote">
-              <code class="font-mono">pip install grantkit &amp;&amp; grantkit auth login</code>
+              <code class="font-mono">pip install grantkit &amp;&amp; grantkit init</code>
             </p>
           </div>
         </div>

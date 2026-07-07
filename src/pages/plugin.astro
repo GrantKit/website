@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 
 <Base
   title="Claude Code plugin — GrantKit"
-  description="A Claude Code plugin that teaches Claude how to sync, validate, and improve your grants without leaving your editor."
+  description="A Claude Code plugin that teaches Claude how to check, build, and review your grants against funder rules without leaving your editor."
   eyebrow="plugin"
 >
   <!-- Hero -->
@@ -21,8 +21,8 @@ import Base from "../layouts/Base.astro";
             <span class="display-italic text-accent">fluent in grants</span>.
           </h1>
           <p class="mt-8 text-lead max-w-[52ch] text-muted leading-[1.6]">
-            The GrantKit plugin teaches Claude Code how to sync with the cloud,
-            inspect a plan before pushing, improve a specific response, and
+            The GrantKit plugin teaches Claude Code how to check a draft
+            against a funder's rule pack, build the submission package, and
             review a full proposal against NSF best practice — all without
             leaving your editor.
           </p>
@@ -37,16 +37,17 @@ import Base from "../layouts/Base.astro";
           <div class="pageframe p-6 md:p-8 grain">
             <p class="eyebrow mb-4">Commands</p>
             <ul class="font-mono text-sm leading-[2] text-ink">
-              <li><span class="text-accent">/grant-sync</span> <span class="text-muted">pull | push | status | diff</span></li>
-              <li><span class="text-accent">/grant-status</span> <span class="text-muted">[grant]</span></li>
-              <li><span class="text-accent">/grant-improve</span> <span class="text-muted">[section]</span></li>
+              <li><span class="text-accent">/grant-check</span> <span class="text-muted">[grant]</span></li>
+              <li><span class="text-accent">/grant-build</span> <span class="text-muted">[grant]</span></li>
               <li><span class="text-accent">/grant-review</span> <span class="text-muted">[grant]</span></li>
+              <li><span class="text-accent">/grant-status</span> <span class="text-muted">[grant]</span></li>
             </ul>
             <hr class="my-6 border-rule" />
             <p class="eyebrow mb-3">Skills loaded for you</p>
             <p class="footnote">
               <code class="font-mono">grantkit-workflow</code> teaches Claude the
-              pull → edit → validate → push loop. <code class="font-mono">grantkit-writing</code>
+              check → build → review loop and how to read a rule pack's
+              citations. <code class="font-mono">grantkit-writing</code>
               carries the NSF PAPPG conventions, section templates, and
               pitfalls so your drafts land near-compliant the first time.
             </p>
@@ -63,36 +64,35 @@ import Base from "../layouts/Base.astro";
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div class="lg:col-span-4">
           <div class="chapter-label mb-4"><span class="chapter-num">I.</span><span>A session</span></div>
-          <h2 class="mb-6">Conflict-safe, by design.</h2>
+          <h2 class="mb-6">Nothing ships with an open error.</h2>
           <p class="text-muted leading-[1.65] max-w-[36ch]">
-            Every command starts with a plan. The agent sees what you see,
-            and will pull first if someone else moved on. Nothing is overwritten
-            silently.
+            Every command shows its plan before it acts. <code class="font-mono">/grant-check</code>
+            names exactly which rule failed and why; <code class="font-mono">/grant-build</code>
+            refuses to compile while an error is open.
           </p>
         </div>
         <div class="lg:col-span-8">
           <div class="terminal">
             <div class="terminal-chrome"><span class="tok-dim">~/grants — claude</span></div>
-            <pre class="terminal-body"><span class="tok-prompt">&gt;</span> <span class="tok-cmd">/grant-improve broader_impacts</span>
+            <pre class="terminal-body"><span class="tok-prompt">&gt;</span> <span class="tok-cmd">/grant-check nsf-cssi</span>
 
-<span class="tok-dim">── reading sync status ──────────────────────</span>
-<span class="tok-ok">✓</span> No conflicts.
-<span class="tok-ok">✓</span> nsf-cssi/responses/broader_impacts.md — 2,182 / 2,500 words
+<span class="tok-dim">── running nsf-pappg-2025 rule pack ──────────</span>
+<span class="tok-ok">✓</span> 82/84 rules passed
+<span class="tok-err">✗</span> responses/broader_impacts.md — 2,612 / 2,500 words
+<span class="tok-err">✗</span> budget.yaml — 2 placeholder values: [TBD], [PI NAME]
 
-<span class="tok-dim">── analyzing current draft ──────────────────</span>
-<span class="tok-warn">•</span> "Dissemination" reads as publications-only. Add outreach.
-<span class="tok-warn">•</span> Undergraduate involvement unstated. Mention the REU pipeline.
-<span class="tok-warn">•</span> Metrics are soft. Add concrete headcounts and hours.
+2 errors, 0 warnings
 
-<span class="tok-dim">── proposing edit ───────────────────────────</span>
-<span class="tok-ok">+</span> 340 words added, 180 removed.
-<span class="tok-ok">✓</span> 2,342 / 2,500 words.
+<span class="tok-prompt">&gt;</span> <span class="tok-cmd">claude</span> <span class="tok-str">"Tighten the broader impacts section to 2500 words and add a specific undergraduate outreach plan."</span>
+<span class="tok-dim">...editing responses/broader_impacts.md...</span>
+<span class="tok-ok">✓</span> 2,498 words. Draft updated.
 
-<span class="tok-prompt">&gt;</span> <span class="tok-cmd">/grant-sync push --dry-run</span>
+<span class="tok-prompt">&gt;</span> <span class="tok-cmd">/grant-check nsf-cssi</span>
 <span class="tok-dim">──────────────────────────────────────────</span>
- local    modified locally   nsf-cssi/responses/broader_impacts.md
-<span class="tok-dim">──────────────────────────────────────────</span>
-Nothing else would change.<span class="cursor"></span></pre>
+1 error, 0 warnings <span class="tok-dim">(budget.yaml placeholders remain)</span>
+
+<span class="tok-prompt">&gt;</span> <span class="tok-cmd">/grant-build nsf-cssi</span>
+<span class="tok-err">✗</span> Build blocked: 1 open error.<span class="cursor"></span></pre>
           </div>
         </div>
       </div>
@@ -109,12 +109,12 @@ Nothing else would change.<span class="cursor"></span></pre>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14">
         <div>
           <p class="eyebrow mb-3">grantkit-workflow</p>
-          <h3 class="mb-4">The pull → edit → validate → push loop.</h3>
+          <h3 class="mb-4">The check → build → review loop.</h3>
           <p class="text-muted leading-[1.65]">
-            Claude learns the GrantKit file layout, when to run <code class="font-mono">sync status</code>,
-            how to interpret the plan table, how to handle conflicts, and when
-            to pass <code class="font-mono">--dry-run</code>. Your agent stops
-            editing blind.
+            Claude learns the GrantKit file layout, when to run <code class="font-mono">grantkit check</code>,
+            how to read a rule pack's citations, and when a draft is clean
+            enough for <code class="font-mono">grantkit build</code>. Your
+            agent stops editing blind.
           </p>
         </div>
         <div>
@@ -150,13 +150,13 @@ Nothing else would change.<span class="cursor"></span></pre>
           <div class="terminal">
             <div class="terminal-chrome"><span class="tok-dim">install</span></div>
             <pre class="terminal-body"><span class="tok-prompt">$</span> <span class="tok-cmd">pip install grantkit</span>
-<span class="tok-prompt">$</span> <span class="tok-cmd">grantkit auth login</span>
-<span class="tok-ok">✓</span> Logged in as you@example.org
+<span class="tok-prompt">$</span> <span class="tok-cmd">grantkit init</span> nsf-cssi
+<span class="tok-ok">✓</span> Created nsf-cssi/ — grant.yaml, budget.yaml, responses/
 
 <span class="tok-prompt">$</span> <span class="tok-cmd">claude plugin install</span> <span class="tok-str">GrantKit/claude-code-plugin</span>
 <span class="tok-ok">✓</span> Installed: grantkit-workflow, grantkit-writing
-<span class="tok-ok">✓</span> Registered commands: /grant-sync, /grant-status,
-                        /grant-improve, /grant-review<span class="cursor"></span></pre>
+<span class="tok-ok">✓</span> Registered commands: /grant-check, /grant-build,
+                        /grant-review, /grant-status<span class="cursor"></span></pre>
           </div>
           <p class="mt-4 footnote text-right">
             Source at
